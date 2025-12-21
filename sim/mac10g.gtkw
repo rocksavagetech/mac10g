@@ -1,0 +1,71 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*] Sat Dec 20 23:33:34 2025
+[*]
+[dumpfile] "/home/system76/drive/projects/mac10g/top/sim/mac10g_tb.vcd"
+[dumpfile_mtime] "Sat Dec 20 23:24:31 2025"
+[dumpfile_size] 4218
+[savefile] "/home/system76/drive/projects/mac10g/top/sim/mac10g.gtkw"
+[timestart] 0
+[size] 1000 600
+[pos] 86 227
+*-15.000000 11220 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] mac10g_tb.
+[sst_width] 278
+[signals_width] 262
+[sst_expanded] 1
+[sst_vpaned_height] 157
+@200
+-Clocks and resets
+@28
+mac10g_tb.nfmac10g_mod.tx_clk0
+mac10g_tb.nfmac10g_mod.rx_clk0
+mac10g_tb.nfmac10g_mod.reset
+mac10g_tb.nfmac10g_mod.tx_dcm_locked
+mac10g_tb.nfmac10g_mod.rx_dcm_locked
+@200
+-Flow control
+@22
+mac10g_tb.nfmac10g_mod.tx_ifg_delay[7:0]
+@28
+mac10g_tb.nfmac10g_mod.pause_req
+@22
+mac10g_tb.nfmac10g_mod.pause_val[15:0]
+@200
+-Config vectors
+@22
+mac10g_tb.nfmac10g_mod.tx_configuration_vector[79:0]
+mac10g_tb.nfmac10g_mod.rx_configuration_vector[79:0]
+@200
+-XGMII
+@22
+mac10g_tb.nfmac10g_mod.xgmii_txd[63:0]
+mac10g_tb.nfmac10g_mod.xgmii_txc[7:0]
+mac10g_tb.nfmac10g_mod.xgmii_rxd[63:0]
+mac10g_tb.nfmac10g_mod.xgmii_rxc[7:0]
+@200
+-AXI - Transmit
+@28
+mac10g_tb.nfmac10g_mod.tx_axis_aresetn
+mac10g_tb.nfmac10g_mod.tx_axis_tready
+mac10g_tb.nfmac10g_mod.tx_axis_tvalid
+@22
+mac10g_tb.nfmac10g_mod.tx_axis_tdata[63:0]
+mac10g_tb.nfmac10g_mod.tx_axis_tkeep[7:0]
+@28
+mac10g_tb.nfmac10g_mod.tx_axis_tlast
+mac10g_tb.nfmac10g_mod.tx_axis_tuser
+@200
+-AXI - Receive
+@28
+mac10g_tb.nfmac10g_mod.rx_axis_aresetn
+@23
+mac10g_tb.nfmac10g_mod.rx_axis_tdata[63:0]
+@22
+mac10g_tb.nfmac10g_mod.rx_axis_tkeep[7:0]
+@28
+mac10g_tb.nfmac10g_mod.rx_axis_tlast
+mac10g_tb.nfmac10g_mod.rx_axis_tuser
+mac10g_tb.nfmac10g_mod.rx_axis_tvalid
+[pattern_trace] 1
+[pattern_trace] 0

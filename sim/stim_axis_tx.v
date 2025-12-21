@@ -55,8 +55,13 @@ module stim_axis_tx (
     output reg   [63:0]      pushed_pkts
     );
 
+/*
     `include "localparam.dat"
     `include "sim_stim.dat"
+*/
+
+// Added param as it was not found in any repo files
+    localparam DATA_SIZE = 64;
 
     localparam DELAY_START = 50;
 

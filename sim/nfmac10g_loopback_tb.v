@@ -30,7 +30,7 @@
 `timescale 1ns / 100ps
 //`default_nettype none
 
-module nfmac10g_loopback_tb (
+module mac10g_tb (
 
     );
 
@@ -129,7 +129,7 @@ module nfmac10g_loopback_tb (
     //-------------------------------------------------------
     // stim_axis_tx
     //-------------------------------------------------------
-    stim_axis_tx stim_axis_tx_mod (
+    axi4_master_bfm stim_axis_tx_mod (
         // Clks and resets
         .clk(clk),                                             // I
         .reset(rst),                                           // I
@@ -149,10 +149,11 @@ module nfmac10g_loopback_tb (
         .pushed_pkts(pushed_pkts)                              // O [63:0]
         );
 
+    
     //-------------------------------------------------------
     // xgmii_connect
     //-------------------------------------------------------
-    xgmii_connect xgmii_connect_mod (
+    xgmii_bfm xgmii_connect_mod (
         // Clks and resets
         .clk(clk),                                             // I
         .reset(rst),                                           // I
@@ -171,7 +172,7 @@ module nfmac10g_loopback_tb (
     //-------------------------------------------------------
     // out_chk_rx
     //-------------------------------------------------------
-    out_chk_rx out_chk_rx_mod (
+    monitor out_chk_rx_mod (
         // Clks and resets
         .clk(clk),                                             // I
         .reset(rst),                                           // I
@@ -192,17 +193,22 @@ module nfmac10g_loopback_tb (
         .pkts_detected(xgmii_pkts_detected),                   // I [63:0]
         .corrupted_pkts(xgmii_corrupted_pkts)                  // I [63:0]
         );
-
     //-------------------------------------------------------
     // Test
     //-------------------------------------------------------
     initial begin
+        $dumpfile("mac10g_tb.vcd");
+        $dumpvars(0,mac10g_tb);
+        $display("Resetting core");
         clk = 0;
         rst = 1;
         tx_dcm_locked = 0;
         rx_dcm_locked = 0;
         tx_axis_aresetn = 0;
         rx_axis_aresetn = 0;
+        # 200 // run through reset
+        $display("Ending simulation");
+        $finish;
     end
 
     always
@@ -224,6 +230,3 @@ module nfmac10g_loopback_tb (
         #RX_AXIS_ARESETN_ASSERTED rx_axis_aresetn = 1;
 
 endmodule // nfmac10g_loopback_tb
-
-//////////////////////////////////////////////////////////////////////////////
-//////////////////////////////////////////////////////////////////////////////
